@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>情境解讀故事 Prompt</title>
+<style>
+  body {
+    font-family: -apple-system, "Segoe UI", "PingFang HK", "Microsoft JhengHei", sans-serif;
+    background: #f5f5f7;
+    margin: 0;
+    padding: 24px;
+    display: flex;
+    justify-content: center;
+  }
+  .card {
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    max-width: 640px;
+    width: 100%;
+    padding: 28px;
+  }
+  h1 {
+    font-size: 20px;
+    margin: 0 0 6px;
+  }
+  p.sub {
+    color: #666;
+    font-size: 14px;
+    margin: 0 0 20px;
+  }
+  pre {
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    background: #f0f0f3;
+    border-radius: 10px;
+    padding: 16px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #222;
+    max-height: 50vh;
+    overflow-y: auto;
+  }
+  button {
+    margin-top: 16px;
+    width: 100%;
+    padding: 14px;
+    font-size: 16px;
+    font-weight: 600;
+    border: none;
+    border-radius: 10px;
+    background: #2563eb;
+    color: #fff;
+    cursor: pointer;
+  }
+  button:active {
+    background: #1d4ed8;
+  }
+  button.copied {
+    background: #16a34a;
+  }
+</style>
+</head>
+<body>
+  <div class="card">
+    <h1>情境解讀故事 Prompt</h1>
+    <p class="sub">按下方按鈕複製，然後貼到 Gemini（或其他AI chatbot）使用。</p>
+    <pre id="promptText">https://carolgraysocialstories.com/wp-content/uploads/2023/11/2023-Social-Stories-10.4-Criteria-1.pdf
+https://carolgraysocialstories.com/wp-content/uploads/2023/11/2023-Its-not-a-Social-Story-if.pdf
+請參考以上網頁及依照下列資料，寫出一個情境解讀故事：
+題目：「鼻子不舒服時，可以怎樣做？」(請按學生需要填寫故事題目)
+對象：小三學生 (請填寫相關學生年級)
+
+內容需包含「描述句、透視句、指示句、肯定句」這四種類型的基本句式，並注意以下規則：
+1.       每篇故事需有2至5句描述、透視或肯定句，指示句最多1句。
+2.      指示句通常擺在內容前、中或後都可以，順序可以靈活調整。
+3.      避免使用負面字眼，故事務求簡潔，不要加入太多信息，重點清楚。
+4.      可用更生活化的語言，幫助學生理解情境和適當的反應。
+基本句式範例
+句式	用法說明	例句
+描述句	客觀描述事情發生的狀況與行為	有時我們的鼻子會不舒服。
+透視句	表示他人對某事的感覺或想法	如果我們用手去挖鼻孔，老師和同學會覺得我不衛生。
+指示句	明確指示學生在特定情況中的行動建議	我可以用紙巾挖鼻孔或抹鼻子。
+肯定句	強調大多數人的正面看法	大家會覺得我整潔、衛生，也會更喜歡我。
+
+提示
+·         描述情境時，讓內容更簡單易懂，字句溫和正向。
+·         每段故事結束可以適當加入肯定句或正面感受鼓勵。
+·         情境示例：「當我想挖鼻孔時，我可以……」
+
+寫出情境解讀故事後，以表列形式寫出每句代表哪一種句型</pre>
+    <button id="copyBtn" onclick="copyPrompt()">複製 Prompt</button>
+  </div>
+
+<script>
+function copyPrompt() {
+  const text = document.getElementById('promptText').innerText;
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = document.getElementById('copyBtn');
+    btn.innerText = '已複製 ✓';
+    btn.classList.add('copied');
+    setTimeout(() => {
+      btn.innerText = '複製 Prompt';
+      btn.classList.remove('copied');
+    }, 2000);
+  });
+}
+</script>
+</body>
+</html>
